@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ext_settings_page_title">设置</string>
+    <string name="ext_homepage_cat_connectivity">连接</string>
+    <string name="ext_homepage_cat_personalize">个性化与感知</string>
+    <string name="ext_homepage_cat_core">玩机与系统核心</string>
+    <string name="ext_homepage_cat_security">安全与隐私</string>
+    <string name="ext_homepage_cat_system">系统与辅助</string>
+
+    <string name="ext_state_on">已开启</string>
+    <string name="ext_state_off">已关闭</string>
+    <string name="ext_ringer_normal">响铃</string>
+    <string name="ext_ringer_vibrate">振动</string>
+    <string name="ext_ringer_silent">静音</string>
+    <string name="ext_apps_count">%1$d 个</string>
+
+    <string name="ext_bento_rom_name">f19t ROM</string>
+    <string name="ext_bento_patch_fmt">安全更新 %1$s</string>
+    <string name="ext_bento_check_update">检查更新</string>
+    <string name="ext_bento_storage">存储空间</string>
+    <string name="ext_bento_storage_apps">应用 %1$s GB</string>
+    <string name="ext_bento_storage_system">系统 %1$s GB</string>
+    <string name="ext_bento_storage_other">其他 %1$s GB</string>
+    <string name="ext_bento_cpu">处理器</string>
+    <string name="ext_bento_cpu_cores">%1$d 核</string>
+    <string name="ext_bento_cpu_cores_freq">%1$d 核 · %2$s GHz</string>
+    <string name="ext_bento_ram">运行内存</string>
+    <string name="ext_bento_ram_sub">RAM</string>
+    <string name="ext_bento_screen">屏幕</string>
+    <string name="ext_bento_screen_size">%1$s 英寸</string>
+    <string name="ext_bento_battery">电池容量</string>
+    <string name="ext_bento_battery_good">健康度正常</string>
+    <string name="ext_bento_battery_overheat">温度偏高</string>
+    <string name="ext_bento_battery_cold">温度偏低</string>
+    <string name="ext_bento_battery_degraded">建议检查健康度</string>
+    <string name="ext_bento_unknown">未知</string>
+</resources>
