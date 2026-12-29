@@ -59,6 +59,7 @@ import com.android.settings.widget.HomepagePreferenceLayoutHelper.HomepagePrefer
 import com.android.settingslib.core.instrumentation.Instrumentable;
 import com.android.settingslib.drawer.Tile;
 import com.android.settingslib.search.SearchIndexable;
+import com.android.settingslib.widget.ExtSettingsCardDecoration;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
 import java.util.List;
@@ -253,6 +254,15 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
                 savedInstanceState);
         recyclerView.setVerticalScrollBarEnabled(false);
         recyclerView.setHorizontalScrollBarEnabled(false);
+        recyclerView.addItemDecoration(new ExtSettingsCardDecoration(
+                requireContext(),
+                (adapter, position) -> {
+                    if (adapter instanceof RoundCornerPreferenceAdapter) {
+                        return ((RoundCornerPreferenceAdapter) adapter)
+                                .getItemPositionState(position);
+                    }
+                    return 0;
+                }));
 
         recyclerView.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
             @Override

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设置界面方案 B 配色（深色），见 docs/视觉规范.md 与 docs/设置界面方案.md -->
+<resources>
+    <color name="ext_search_bar_bg">#FF1F2228</color>
+    <color name="ext_bento_hero_start">#FF162238</color>
+    <color name="ext_bento_hero_end">#FF1A1C20</color>
+    <color name="ext_bento_hero_border">#2986B1FF</color>
+    <color name="ext_bento_badge_bg">#2986B1FF</color>
+    <color name="ext_bento_bar_sys">#FF6E9BE8</color>
+    <color name="ext_bento_bar_other">#FF7E8591</color>
+    <color name="ext_bento_bar_track">#FF2A2E35</color>
+    <color name="ext_bento_divider">#1AFFFFFF</color>
+</resources>

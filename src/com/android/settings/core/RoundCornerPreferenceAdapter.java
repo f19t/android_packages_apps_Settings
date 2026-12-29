@@ -28,6 +28,7 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceGroupAdapter;
 import androidx.preference.PreferenceViewHolder;
 
+import com.android.settings.ext.ExtHomepageStatusFormatter;
 import com.android.settingslib.widget.SettingsThemeHelper;
 import com.android.settingslib.widget.theme.R;
 
@@ -71,6 +72,25 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder, int position) {
         super.onBindViewHolder(holder, position);
         updateBackground(holder, position);
+        ExtHomepageStatusFormatter.bindHomepageRow(getItem(position), holder);
+    }
+
+    /** 返回指定位置在卡片中的状态（state_first / state_middle / state_last / state_single / 0）。 */
+    public int getItemPositionState(int position) {
+        if (mRoundCornerMappingList == null || position < 0
+                || position >= mRoundCornerMappingList.size()) {
+            return 0;
+        }
+        int cornerType = mRoundCornerMappingList.get(position);
+        if ((cornerType & ROUND_CORNER_CENTER) == 0) {
+            return 0;
+        }
+        boolean isTop = (cornerType & ROUND_CORNER_TOP) != 0;
+        boolean isBottom = (cornerType & ROUND_CORNER_BOTTOM) != 0;
+        if (isTop && isBottom) return android.R.attr.state_single;
+        if (isTop) return android.R.attr.state_first;
+        if (isBottom) return android.R.attr.state_last;
+        return android.R.attr.state_middle;
     }
 
     protected @DrawableRes int getRoundCornerDrawableRes(int position, boolean isSelected) {

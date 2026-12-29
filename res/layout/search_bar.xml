@@ -17,35 +17,42 @@
 
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/SearchBarStyle_v2"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="@color/ext_search_bar_bg"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="0dp"
+    app:strokeWidth="0dp">
 
     <LinearLayout
         android:id="@+id/search_action_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="72dp"
+        android:minHeight="40dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
         android:focusedByDefault="true"
-        android:background="@drawable/search_bar_selected_background">
+        android:background="?android:attr/selectableItemBackground">
 
         <ImageView
             android:id="@+id/imageView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
             android:importantForAccessibility="no"
-            android:src="@drawable/ic_homepage_search" />
+            android:src="@drawable/ic_homepage_search"
+            android:tint="@color/settingslib_materialColorOnSurfaceVariant" />
         <TextView
             android:id="@+id/search_bar_title"
-            style="@style/TextAppearance.SearchBar"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:paddingEnd="8dp"
-            android:text="@string/homepage_search"/>
+            android:text="@string/homepage_search"
+            android:textColor="@color/settingslib_materialColorOnSurfaceVariant"
+            android:textSize="14sp"/>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
