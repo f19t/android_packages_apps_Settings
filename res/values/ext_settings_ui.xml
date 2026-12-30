@@ -11,57 +11,6 @@
     <color name="ext_icon_grey">#FF5B626E</color>
     <color name="ext_icon_red">#FFD02B22</color>
 
-    <!-- 覆盖首页 29 个图标的底色与白色前景色 -->
-    <color name="homepage_network_foreground">#FFFFFFFF</color>
-    <color name="homepage_network_background">@color/ext_icon_blue</color>
-    <color name="homepage_connected_device_foreground">#FFFFFFFF</color>
-    <color name="homepage_connected_device_background">@color/ext_icon_slate</color>
-    <color name="homepage_device_foreground">#FFFFFFFF</color>
-    <color name="homepage_device_background">@color/ext_icon_slate</color>
-    <color name="homepage_apps_foreground">#FFFFFFFF</color>
-    <color name="homepage_apps_background">@color/ext_icon_slate</color>
-    <color name="homepage_notification_foreground">#FFFFFFFF</color>
-    <color name="homepage_notification_background">@color/ext_icon_purple</color>
-    <color name="homepage_sound_foreground">#FFFFFFFF</color>
-    <color name="homepage_sound_background">@color/ext_icon_orange</color>
-    <color name="homepage_modes_foreground">#FFFFFFFF</color>
-    <color name="homepage_modes_background">@color/ext_icon_orange</color>
-    <color name="homepage_hub_mode_foreground">#FFFFFFFF</color>
-    <color name="homepage_hub_mode_background">@color/ext_icon_orange</color>
-    <color name="homepage_display_foreground">#FFFFFFFF</color>
-    <color name="homepage_display_background">@color/ext_icon_teal</color>
-    <color name="homepage_wallpaper_foreground">#FFFFFFFF</color>
-    <color name="homepage_wallpaper_background">@color/ext_icon_green</color>
-    <color name="homepage_storage_foreground">#FFFFFFFF</color>
-    <color name="homepage_storage_background">@color/ext_icon_grey</color>
-    <color name="homepage_battery_foreground">#FFFFFFFF</color>
-    <color name="homepage_battery_background">@color/ext_icon_green</color>
-    <color name="homepage_system_foreground">#FFFFFFFF</color>
-    <color name="homepage_system_background">@color/ext_icon_grey</color>
-    <color name="homepage_about_foreground">#FFFFFFFF</color>
-    <color name="homepage_about_background">@color/ext_icon_grey</color>
-    <color name="homepage_security_foreground">#FFFFFFFF</color>
-    <color name="homepage_security_background">@color/ext_icon_blue</color>
-    <color name="homepage_location_foreground">#FFFFFFFF</color>
-    <color name="homepage_location_background">@color/ext_icon_teal</color>
-    <color name="homepage_accounts_foreground">#FFFFFFFF</color>
-    <color name="homepage_accounts_background">@color/ext_icon_grey</color>
-    <color name="homepage_supervision_foreground">#FFFFFFFF</color>
-    <color name="homepage_supervision_background">@color/ext_icon_teal</color>
-    <color name="homepage_safety_foreground">#FFFFFFFF</color>
-    <color name="homepage_safety_background">@color/ext_icon_blue</color>
-    <color name="homepage_accessibility_foreground">#FFFFFFFF</color>
-    <color name="homepage_accessibility_background">@color/ext_icon_purple</color>
-    <color name="homepage_support_foreground">#FFFFFFFF</color>
-    <color name="homepage_support_background">@color/ext_icon_purple</color>
-    <color name="homepage_generic_icon_background">@color/ext_icon_blue</color>
-
-    <!-- 首页图标尺寸统一为 36×36，前景 20×20，居中留 8dp -->
-    <dimen name="dashboard_tile_image_size">36dp</dimen>
-    <dimen name="dashboard_tile_foreground_image_size">20dp</dimen>
-    <dimen name="dashboard_tile_foreground_image_inset">8dp</dimen>
-    <dimen name="homepage_preference_text_padding_start_expressive">14dp</dimen>
-
     <!-- 首页搜索框与「关于手机」Bento 卡片颜色（浅色） -->
     <color name="ext_search_bar_bg">#FFE7E9EF</color>
     <color name="ext_bento_hero_start">#FFE8F0FE</color>
