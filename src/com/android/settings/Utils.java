@@ -912,6 +912,9 @@ public final class Utils extends com.android.settingslib.Utils {
     /** Gets the application label of the given package name. */
     @Nullable
     public static CharSequence getApplicationLabel(Context context, @NonNull String packageName) {
+        if (TextUtils.isEmpty(packageName)) {
+            return null;
+        }
         try {
             final ApplicationInfo appInfo = context.getPackageManager().getApplicationInfo(
                     packageName,

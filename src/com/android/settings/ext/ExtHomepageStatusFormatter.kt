@@ -3,7 +3,8 @@ package com.android.settings.ext
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.content.Context
-import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
+import android.graphics.Rect
 import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.ShapeDrawable
 import android.graphics.drawable.shapes.RoundRectShape
@@ -13,12 +14,14 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.view.Display
+import android.view.Gravity
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
+import com.android.settings.applications.InstalledAppCounter
 import com.android.settingslib.widget.AdaptiveIconShapeDrawable
 import java.util.concurrent.Executors
 import kotlin.math.roundToInt
@@ -46,22 +49,8 @@ object ExtHomepageStatusFormatter {
         if (preference == null) return
         val context = holder.itemView.context
 
-        // 将圆形底替换为 1/3 边长圆角矩形（36dp -> 12dp 圆角）
-        val iconView = holder.findViewById(android.R.id.icon) as? ImageView
-        val drawable = iconView?.drawable
-        if (drawable is LayerDrawable) {
-            for (i in 0 until drawable.numberOfLayers) {
-                if (drawable.getDrawable(i) is AdaptiveIconShapeDrawable) {
-                    val radius = context.resources.displayMetrics.density * 12f
-                    val radii = FloatArray(8) { radius }
-                    val shape = ShapeDrawable(RoundRectShape(radii, null, null))
-                    val color = (drawable.getDrawable(i) as AdaptiveIconShapeDrawable).paint.color
-                    shape.paint.color = color
-                    drawable.setDrawable(i, shape)
-                    break
-                }
-            }
-        }
+        // 将圆形底替换为 1/3 边长圆角矩形（36dp -> 12dp 圆角），并保持颜色滤镜与居中边界
+        replaceAdaptiveBackground(context, holder.findViewById(android.R.id.icon) as? ImageView)
 
         // 隐藏首页条目默认双行摘要，保持单行卡片节奏
         (holder.findViewById(android.R.id.summary) as? TextView)?.visibility = View.GONE
@@ -70,6 +59,7 @@ object ExtHomepageStatusFormatter {
         val chevronView = holder.findViewById(R.id.ext_chevron) as? ImageView
         chevronView?.visibility = View.VISIBLE
         if (rightValueView == null) return
+        rightValueView.setTag(R.id.ext_right_value, preference.key)
 
         val value = resolveShortValue(context, preference, rightValueView)
         if (value.isNullOrBlank()) {
@@ -161,20 +151,92 @@ object ExtHomepageStatusFormatter {
         return segment.takeIf { it.isNotEmpty() && it.length <= 16 }
     }
 
+    private fun replaceAdaptiveBackground(context: Context, iconView: ImageView?) {
+        val drawable = iconView?.drawable as? LayerDrawable ?: return
+        var hasAdaptiveBg = false
+        for (i in 0 until drawable.numberOfLayers) {
+            if (drawable.getDrawable(i) is AdaptiveIconShapeDrawable) {
+                hasAdaptiveBg = true
+                break
+            }
+        }
+        if (!hasAdaptiveBg) return
+
+        val sizePx = context.resources.getDimensionPixelSize(R.dimen.dashboard_tile_image_size)
+        val radius = sizePx / 3f
+        val radii = FloatArray(8) { radius }
+        val mutated = drawable.mutate() as? LayerDrawable ?: return
+
+        for (i in 0 until mutated.numberOfLayers) {
+            val layer = mutated.getDrawable(i)
+            if (layer is AdaptiveIconShapeDrawable) {
+                val oldBounds = Rect(layer.bounds)
+                val shape = ShapeDrawable(RoundRectShape(radii, null, null)).apply {
+                    intrinsicWidth = sizePx
+                    intrinsicHeight = sizePx
+                    paint.isAntiAlias = true
+                    // 同时复制 paint.color 和 colorFilter：AdaptiveIcon.setBackgroundColor 使用 SRC_ATOP ColorFilter
+                    paint.color = layer.paint.color
+                    colorFilter = layer.colorFilter
+                    alpha = layer.alpha
+                    bounds = if (!oldBounds.isEmpty) oldBounds else Rect(0, 0, sizePx, sizePx)
+                }
+                mutated.setDrawable(i, shape)
+                mutated.setLayerSize(i, sizePx, sizePx)
+                mutated.setLayerGravity(i, Gravity.CENTER)
+                break
+            }
+        }
+
+        // 确保前景层对称居中，避免 LayerDrawable intrinsicSize 收缩引发右下偏移与裁切
+        val fgSize = context.resources.getDimensionPixelSize(
+            R.dimen.dashboard_tile_foreground_image_size
+        )
+        val inset = context.resources.getDimensionPixelSize(
+            R.dimen.dashboard_tile_foreground_image_inset
+        )
+        for (i in 0 until mutated.numberOfLayers) {
+            if (mutated.getDrawable(i) !is ShapeDrawable) {
+                if (mutated.getLayerInsetStart(i) > 0 || mutated.getLayerInsetTop(i) > 0) {
+                    mutated.setLayerSize(i, fgSize, fgSize)
+                    mutated.setLayerInsetRelative(i, inset, inset, inset, inset)
+                    mutated.setLayerGravity(i, Gravity.CENTER)
+                }
+            }
+        }
+
+        if (mutated !== drawable) {
+            iconView.setImageDrawable(mutated)
+        } else {
+            mutated.setBounds(0, 0, sizePx, sizePx)
+            mutated.invalidateSelf()
+            iconView.invalidate()
+        }
+    }
+
     private fun loadAppCountAsync(appContext: Context, target: TextView) {
         if (loadingAppCount) return
         loadingAppCount = true
         executor.execute {
             try {
                 val pm = appContext.packageManager
-                val count = pm.getInstalledApplications(0).count { info ->
-                    (info.flags and ApplicationInfo.FLAG_SYSTEM) == 0 ||
-                        (info.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0
+                val flags = PackageManager.ApplicationInfoFlags.of(
+                    (PackageManager.MATCH_DISABLED_COMPONENTS
+                        or PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS).toLong()
+                )
+                val count = pm.getInstalledApplications(flags).count { info ->
+                    info.packageName != null && InstalledAppCounter.includeInCount(
+                        InstalledAppCounter.IGNORE_INSTALL_REASON,
+                        pm,
+                        info,
+                    )
                 }
                 cachedAppCount = count
                 cachedAppCountAt = System.currentTimeMillis()
                 mainHandler.post {
-                    if (target.isAttachedToWindow) {
+                    if (target.isAttachedToWindow &&
+                        target.getTag(R.id.ext_right_value) == "top_level_apps"
+                    ) {
                         target.text = appContext.getString(R.string.ext_apps_count, count)
                         target.visibility = View.VISIBLE
                     }

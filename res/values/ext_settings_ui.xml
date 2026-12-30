@@ -11,6 +11,9 @@
     <color name="ext_icon_grey">#FF5B626E</color>
     <color name="ext_icon_red">#FFD02B22</color>
 
+    <!-- 首页背景与状态栏遮罩色（浅色） -->
+    <color name="ext_homepage_bg">#FFF2F3F6</color>
+
     <!-- 首页搜索框与「关于手机」Bento 卡片颜色（浅色） -->
     <color name="ext_search_bar_bg">#FFE7E9EF</color>
     <color name="ext_bento_hero_start">#FFE8F0FE</color>
