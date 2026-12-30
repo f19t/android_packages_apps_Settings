@@ -8,6 +8,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Build
+import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
 import android.os.Looper
@@ -49,7 +50,7 @@ object ExtAboutBentoController {
         headerPreference.isVisible = true
 
         val lineageVer = SystemProperties.get("ro.lineage.build.version")
-            .ifBlank { SystemProperties.get("ro.lineage.version") }
+            .ifBlank { SystemProperties.get("ro.lineage.version").substringBefore('-') }
             .ifBlank { "24.0" }
 
         headerPreference.findViewById<TextView>(R.id.ext_bento_subtitle)?.text =
@@ -77,6 +78,7 @@ object ExtAboutBentoController {
         headerPreference.findViewById<View>(R.id.ext_bento_storage_card)?.setOnClickListener {
             SubSettingLauncher(context)
                 .setDestination(StorageDashboardFragment::class.java.name)
+                .setArguments(Bundle())
                 .setTitleRes(R.string.storage_settings)
                 .setSourceMetricsCategory(SettingsEnums.DEVICEINFO)
                 .launch()

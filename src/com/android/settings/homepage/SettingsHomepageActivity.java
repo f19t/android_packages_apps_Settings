@@ -43,6 +43,7 @@ import android.util.ArraySet;
 import android.util.FeatureFlagUtils;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
@@ -407,6 +408,16 @@ public class SettingsHomepageActivity extends FragmentActivity implements
                     container.setPadding(container.getPaddingLeft(), top_padding + insets.top,
                             container.getPaddingRight(), container.getPaddingBottom());
 
+                    View statusBarScrim = findViewById(R.id.ext_status_bar_scrim);
+                    if (statusBarScrim != null) {
+                        ViewGroup.LayoutParams params = statusBarScrim.getLayoutParams();
+                        if (params != null && params.height != insets.top) {
+                            params.height = insets.top;
+                            statusBarScrim.setLayoutParams(params);
+                        }
+                        statusBarScrim.setVisibility(insets.top > 0 ? View.VISIBLE : View.GONE);
+                    }
+
                     // Return CONSUMED if you don't want the window insets to keep being
                     // passed down to descendant views.
                     return WindowInsetsCompat.CONSUMED;
@@ -445,6 +456,10 @@ public class SettingsHomepageActivity extends FragmentActivity implements
         findViewById(android.R.id.content).setBackgroundColor(color);
         //Update search bar background
         findViewById(R.id.app_bar_container).setBackgroundColor(color);
+        View statusBarScrim = findViewById(R.id.ext_status_bar_scrim);
+        if (statusBarScrim != null) {
+            statusBarScrim.setBackgroundColor(color);
+        }
     }
 
     private void showSuggestionFragment(boolean scrollNeeded) {

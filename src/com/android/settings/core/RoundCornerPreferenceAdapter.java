@@ -94,6 +94,10 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
     }
 
     protected @DrawableRes int getRoundCornerDrawableRes(int position, boolean isSelected) {
+        if (mRoundCornerMappingList == null || position < 0
+                || position >= mRoundCornerMappingList.size()) {
+            return 0;
+        }
         int CornerType = mRoundCornerMappingList.get(position);
 
         if ((CornerType & ROUND_CORNER_CENTER) == 0) {
@@ -191,6 +195,10 @@ public class RoundCornerPreferenceAdapter extends PreferenceGroupAdapter {
         @DrawableRes int backgroundRes = getRoundCornerDrawableRes(position, false /* isSelected*/);
 
         View v = holder.itemView;
-        v.setBackgroundResource(backgroundRes);
+        if (backgroundRes != 0) {
+            v.setBackgroundResource(backgroundRes);
+        } else {
+            v.setBackground(null);
+        }
     }
 }

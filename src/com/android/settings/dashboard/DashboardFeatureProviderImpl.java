@@ -43,6 +43,7 @@ import android.content.Context;
 import android.content.IContentProvider;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.drawable.AdaptiveIconDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.Icon;
 import android.graphics.drawable.LayerDrawable;
@@ -494,7 +495,7 @@ public class DashboardFeatureProviderImpl implements DashboardFeatureProvider {
                 final Pair<String, Integer> iconInfo = TileUtils.getIconFromUri(
                         mContext, packageName, uri, providerMap);
                 final Icon icon;
-                if (iconInfo != null) {
+                if (iconInfo != null && !TextUtils.isEmpty(iconInfo.first) && iconInfo.second != 0) {
                     icon = Icon.createWithResource(iconInfo.first, iconInfo.second);
                 } else {
                     icon = TileUtils.getRawIconFromUri(mContext, uri, providerMap);
@@ -521,6 +522,9 @@ public class DashboardFeatureProviderImpl implements DashboardFeatureProvider {
 
     private void setPreferenceIcon(Preference preference, Tile tile, boolean forceRoundedIcon,
             @Nullable String iconPackage, Icon icon) {
+        if (icon.getType() == Icon.TYPE_RESOURCE && icon.getResId() == 0) {
+            return;
+        }
         icon.loadDrawableAsync(preference.getContext(), iconDrawable -> {
             if (iconDrawable == null) {
                 Log.w(TAG, "Set null preference icon for: " + iconPackage);
@@ -561,6 +565,11 @@ public class DashboardFeatureProviderImpl implements DashboardFeatureProvider {
         // Account-type raw image
         if (TextUtils.equals(tile.getGroupKey(), TOP_LEVEL_ACCOUNT_CATEGORY)
                 && iconPackage == null) {
+            return drawable;
+        }
+
+        // 保留自适应彩色图标（如数字健康），避免 SRC_IN tint 将整块图标染成纯色方块
+        if (iconDrawable instanceof AdaptiveIconDrawable) {
             return drawable;
         }
 
