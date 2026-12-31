@@ -4,11 +4,17 @@ import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Rect
+import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.ShapeDrawable
 import android.graphics.drawable.shapes.RoundRectShape
 import android.media.AudioManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.BatteryManager
 import android.os.Handler
 import android.os.Looper
@@ -50,7 +56,9 @@ object ExtHomepageStatusFormatter {
         val context = holder.itemView.context
 
         // 将圆形底替换为 1/3 边长圆角矩形（36dp -> 12dp 圆角），并保持颜色滤镜与居中边界
-        replaceAdaptiveBackground(context, holder.findViewById(android.R.id.icon) as? ImageView)
+        val iconView = holder.findViewById(android.R.id.icon) as? ImageView
+        replaceAdaptiveBackground(context, iconView)
+        applySquareBackground(context, iconView)
 
         // 隐藏首页条目默认双行摘要，保持单行卡片节奏
         (holder.findViewById(android.R.id.summary) as? TextView)?.visibility = View.GONE
@@ -78,12 +86,12 @@ object ExtHomepageStatusFormatter {
     ): String? {
         // 注入的玩机设置入口
         if (preference.intent?.component?.packageName == EXT_SETTINGS_PKG) {
-            val enabled = Settings.Secure.getInt(context.contentResolver, EXT_MASTER_KEY, 0) == 1
+            val enabled = Settings.Secure.getInt(context.contentResolver, EXT_MASTER_KEY, 1) != 0
             return context.getString(if (enabled) R.string.ext_state_on else R.string.ext_state_off)
         }
 
         return when (preference.key) {
-            "top_level_network" -> firstSegment(preference.summary)
+            "top_level_network" -> networkState(context)
             "top_level_connected_devices" -> {
                 val adapter: BluetoothAdapter? =
                     context.getSystemService(BluetoothManager::class.java)?.adapter
@@ -142,6 +150,53 @@ object ExtHomepageStatusFormatter {
             }
             else -> null
         }
+    }
+
+    /** 显示实际连接状态。摘要文字是固定的功能列表，取第一段会一直显示“移动网络”。 */
+    private fun networkState(context: Context): String {
+        val airplane =
+            Settings.Global.getInt(context.contentResolver, Settings.Global.AIRPLANE_MODE_ON, 0) != 0
+        val cm = context.getSystemService(ConnectivityManager::class.java)
+        val caps = cm?.activeNetwork?.let { cm.getNetworkCapabilities(it) }
+        return context.getString(
+            when {
+                caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true ->
+                    R.string.ext_net_wifi
+                caps?.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) == true ->
+                    R.string.ext_net_mobile
+                caps?.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) == true ->
+                    R.string.ext_net_ethernet
+                airplane -> R.string.ext_net_airplane
+                else -> R.string.ext_net_none
+            }
+        )
+    }
+
+    /**
+     * 底板统一成圆角方形，与玩机设置里的图标一致。
+     *
+     * 直接取图标边缘的颜色铺一层圆角方形，不依赖底板用的是哪种 Drawable。
+     */
+    private fun applySquareBackground(context: Context, iconView: ImageView?) {
+        val icon = iconView?.drawable ?: return
+        val size = context.resources.getDimensionPixelSize(R.dimen.dashboard_tile_image_size)
+        val oldBounds = Rect(icon.bounds)
+        val sample = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        icon.setBounds(0, 0, size, size)
+        // 个别应用的图标是硬件位图，不能画到普通画布上，这时保持原样
+        val drawn = runCatching { icon.draw(Canvas(sample)) }.isSuccess
+        icon.bounds = oldBounds
+        val edge = if (drawn) sample.getPixel(size / 2, size / 12) else Color.TRANSPARENT
+        sample.recycle()
+        iconView.background =
+            if (Color.alpha(edge) == 255) {
+                GradientDrawable().apply {
+                    cornerRadius = size / 3f
+                    setColor(edge)
+                }
+            } else {
+                null
+            }
     }
 
     private fun firstSegment(raw: CharSequence?): String? {

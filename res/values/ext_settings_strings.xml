@@ -34,4 +34,9 @@
     <string name="ext_bento_battery_cold">Cold</string>
     <string name="ext_bento_battery_degraded">Check health</string>
     <string name="ext_bento_unknown">Unknown</string>
+    <string name="ext_net_wifi">WLAN</string>
+    <string name="ext_net_mobile">Mobile data</string>
+    <string name="ext_net_ethernet">Ethernet</string>
+    <string name="ext_net_airplane">Airplane mode</string>
+    <string name="ext_net_none">Not connected</string>
 </resources>

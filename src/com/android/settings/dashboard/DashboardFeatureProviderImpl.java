@@ -57,6 +57,7 @@ import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Log;
 import android.util.Pair;
+import android.view.Gravity;
 import android.widget.Toast;
 
 import androidx.annotation.ColorRes;
@@ -572,6 +573,12 @@ public class DashboardFeatureProviderImpl implements DashboardFeatureProvider {
         if (iconDrawable instanceof AdaptiveIconDrawable) {
             return drawable;
         }
+
+        // 前景要比底板小并居中。沿用整块底板的尺寸，放进底板后会从左上角溢出到右下角
+        int fgSize = mContext.getResources().getDimensionPixelSize(
+                R.dimen.dashboard_tile_foreground_image_size);
+        drawable.setLayerSize(0, fgSize, fgSize);
+        drawable.setLayerGravity(0, Gravity.CENTER);
 
         ColorScheme scheme = getColorScheme(tile);
         return getRoundedIcon(drawable, scheme.foregroundColor, scheme.backgroundColor);

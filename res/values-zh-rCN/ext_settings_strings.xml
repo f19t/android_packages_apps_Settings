@@ -3,7 +3,7 @@
     <string name="ext_settings_page_title">设置</string>
     <string name="ext_homepage_cat_connectivity">连接</string>
     <string name="ext_homepage_cat_personalize">个性化与感知</string>
-    <string name="ext_homepage_cat_core">玩机与系统核心</string>
+    <string name="ext_homepage_cat_core">功能与设备</string>
     <string name="ext_homepage_cat_security">安全与隐私</string>
     <string name="ext_homepage_cat_system">系统与辅助</string>
 
@@ -34,4 +34,9 @@
     <string name="ext_bento_battery_cold">温度偏低</string>
     <string name="ext_bento_battery_degraded">建议检查健康度</string>
     <string name="ext_bento_unknown">未知</string>
+    <string name="ext_net_wifi">WLAN</string>
+    <string name="ext_net_mobile">移动数据</string>
+    <string name="ext_net_ethernet">以太网</string>
+    <string name="ext_net_airplane">飞行模式</string>
+    <string name="ext_net_none">未连接</string>
 </resources>
