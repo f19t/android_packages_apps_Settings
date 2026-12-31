@@ -155,7 +155,7 @@
             settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController"/>
     </PreferenceCategory>
 
-    <!-- 组 4：安全与隐私 -->
+    <!-- 组 4：防护与健康 -->
     <PreferenceCategory
         android:order="-100"
         android:key="top_level_security_privacy_category"
@@ -200,27 +200,6 @@
             settings:controller="com.android.settings.location.TopLevelLocationPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.accounts.AccountDashboardFragment"
-            android:icon="@drawable/ic_homepage_accounts"
-            android:key="top_level_accounts"
-            android:order="-10"
-            android:summary="@string/summary_placeholder"
-            settings:highlightableMenuKey="@string/menu_key_accounts"
-            settings:controller="com.android.settings.accounts.TopLevelAccountEntryPreferenceController"/>
-
-        <!-- TODO(b/460772532): Set highlightableMenuKey to menu_key_accounts once this screen
-                is ready to display user's accounts instead of AccountDashboardFragment. -->
-        <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.backup.AccountsAndBackupDashboardFragment"
-            android:icon="@drawable/ic_homepage_accounts_and_backup"
-            android:key="top_level_accounts_and_backup"
-            android:order="-5"
-            android:title="@string/accounts_and_backup_title"
-            android:summary="@string/accounts_and_backup_summary"
-            settings:highlightableMenuKey="@string/menu_key_accounts_and_backup"
-            settings:controller="com.android.settings.backup.TopLevelAccountsAndBackupEntryPreferenceController"/>
-
-        <com.android.settings.widget.HomepagePreference
             android:key="top_level_supervision"
             android:title="@string/supervision_settings_title"
             android:summary="@string/supervision_settings_summary"
@@ -240,11 +219,34 @@
             settings:highlightableMenuKey="@string/menu_key_emergency"/>
     </PreferenceCategory>
 
-    <com.android.settingslib.widget.UntitledPreferenceCategory
+    <!-- 组 5：账号与服务（Google 等应用通过 group_key 注入本组） -->
+    <PreferenceCategory
         android:order="-90"
-        android:key="top_level_account_category"/>
+        android:key="top_level_account_category"
+        android:title="@string/ext_homepage_cat_accounts">
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.accounts.AccountDashboardFragment"
+            android:icon="@drawable/ic_homepage_accounts"
+            android:key="top_level_accounts"
+            android:order="-10"
+            android:summary="@string/summary_placeholder"
+            settings:highlightableMenuKey="@string/menu_key_accounts"
+            settings:controller="com.android.settings.accounts.TopLevelAccountEntryPreferenceController"/>
 
-    <!-- 组 5：系统与辅助 -->
+        <!-- TODO(b/460772532): Set highlightableMenuKey to menu_key_accounts once this screen
+                is ready to display user's accounts instead of AccountDashboardFragment. -->
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.backup.AccountsAndBackupDashboardFragment"
+            android:icon="@drawable/ic_homepage_accounts_and_backup"
+            android:key="top_level_accounts_and_backup"
+            android:order="-5"
+            android:title="@string/accounts_and_backup_title"
+            android:summary="@string/accounts_and_backup_summary"
+            settings:highlightableMenuKey="@string/menu_key_accounts_and_backup"
+            settings:controller="com.android.settings.backup.TopLevelAccountsAndBackupEntryPreferenceController"/>
+    </PreferenceCategory>
+
+    <!-- 组 6：系统与辅助 -->
     <PreferenceCategory
         android:order="100"
         android:key="top_level_support_category"

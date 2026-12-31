@@ -4,11 +4,14 @@
     <string name="ext_homepage_cat_connectivity">连接</string>
     <string name="ext_homepage_cat_personalize">个性化与感知</string>
     <string name="ext_homepage_cat_core">功能与设备</string>
-    <string name="ext_homepage_cat_security">安全与隐私</string>
+    <string name="ext_homepage_cat_security">防护与健康</string>
+    <string name="ext_homepage_cat_accounts">账号与服务</string>
     <string name="ext_homepage_cat_system">系统与辅助</string>
 
     <string name="ext_state_on">已开启</string>
     <string name="ext_state_off">已关闭</string>
+    <string name="ext_bluetooth_on">蓝牙已开启</string>
+    <string name="ext_bluetooth_off">蓝牙已关闭</string>
     <string name="ext_ringer_normal">响铃</string>
     <string name="ext_ringer_vibrate">振动</string>
     <string name="ext_ringer_silent">静音</string>

@@ -4,11 +4,14 @@
     <string name="ext_homepage_cat_connectivity">Connectivity</string>
     <string name="ext_homepage_cat_personalize">Personalization &amp; Feel</string>
     <string name="ext_homepage_cat_core">Extensions &amp; Core</string>
-    <string name="ext_homepage_cat_security">Security &amp; Privacy</string>
+    <string name="ext_homepage_cat_security">Protection &amp; Wellbeing</string>
+    <string name="ext_homepage_cat_accounts">Accounts &amp; Services</string>
     <string name="ext_homepage_cat_system">System &amp; Accessibility</string>
 
     <string name="ext_state_on">On</string>
     <string name="ext_state_off">Off</string>
+    <string name="ext_bluetooth_on">Bluetooth on</string>
+    <string name="ext_bluetooth_off">Bluetooth off</string>
     <string name="ext_ringer_normal">Ring</string>
     <string name="ext_ringer_vibrate">Vibrate</string>
     <string name="ext_ringer_silent">Silent</string>

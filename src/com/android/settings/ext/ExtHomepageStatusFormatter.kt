@@ -97,7 +97,9 @@ object ExtHomepageStatusFormatter {
                     context.getSystemService(BluetoothManager::class.java)?.adapter
                 if (adapter != null) {
                     context.getString(
-                        if (adapter.isEnabled) R.string.ext_state_on else R.string.ext_state_off
+                        // 只写“已开启”看不出指的是蓝牙
+                        if (adapter.isEnabled) R.string.ext_bluetooth_on
+                        else R.string.ext_bluetooth_off
                     )
                 } else {
                     null
