@@ -160,6 +160,7 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
             AppSettingsPreference(app)
             AppAllServicesPreference(app)
             AppNotificationPreference(app)
+            AppPushPreference(app)
             AppPermissionPreference(app)
             ManageTargetAppFunctionAccessPreference(app)
             ManageAgentAppFunctionAccessPreference(app)
